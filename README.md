@@ -1,50 +1,48 @@
-# 🌤️ Flask Weather App
+# Flask Weather App
 
-A lightweight web application built with Python and Flask that provides real-time weather details—including temperature, humidity, and wind speed—for any searched city.
+A Python web application that retrieves current conditions and a five-day forecast for a searched city using Open-Meteo geocoding and weather services.
 
-## 🚀 Features
+**Stack:** Python, Flask, Requests, HTML, CSS
 
-- **City Search:** Instant real-time weather lookup.
-- **Detailed Metrics:** Displays temperature, humidity, and wind conditions.
-- **Clean UI:** Responsive and minimal user interface.
+## Features
 
-## 🛠️ Getting Started
+- City lookup and search suggestions.
+- Current temperature, wind speed, and weather description.
+- Five-day forecast with daily minimum and maximum temperatures.
+- In-memory time-to-live caching for weather and geocoding requests.
+- User-facing handling of invalid city names and unavailable or rate-limited weather services.
 
-### Prerequisites
+## How it works
 
-Make sure you have Python installed on your system.
+The Flask application resolves the city name into geographic coordinates, retrieves current or forecast weather data, and renders the results in the web interface.
 
-### Installation
+| Route | Purpose |
+|---|---|
+| `/` | City-search form and current conditions |
+| `/suggest` | City suggestions |
+| `/forecast` | Five-day forecast |
 
-1. Clone the repository:
-   ```bash
-   git clone [https://github.com/nilayperktas/py.git](https://github.com/nilayperktas/py.git)
-   cd py
-   ```
+## Run locally
 
-2. Install dependencies:
-   ```bash
-   pip install -r requirements.txt
-   ```
-
-3. Run the application:
-   ```bash
-   python main.py
-   ```
-
-4. Open your browser and navigate to:
-   ```text
-   [http://127.0.0.1:5000](http://127.0.0.1:5000)
-   ```
-
-## 📂 Project Structure
-
-```text
-├── static/
-│   └── style.css       # Custom styles
-├── templates/
-│   └── index.html      # Main user interface
-├── app.py              # Flask routes and weather logic
-├── main.py             # Application entry point
-└── requirements.txt    # Project dependencies
+```bash
+git clone https://github.com/nilayperktas/Flask-Weather.git
+cd Flask-Weather
+python -m pip install -r requirements.txt
+python main.py
 ```
+
+Open [http://127.0.0.1:5000](http://127.0.0.1:5000). Internet access is required to retrieve live weather data. The application is configured for local development; do not expose its debug server publicly.
+
+## Project structure
+
+| Path | Purpose |
+|---|---|
+| `app.py` | Flask routes, weather requests, caching, and response handling |
+| `main.py` | Local application entry point |
+| `templates/` | HTML templates |
+| `static/` | Styles and frontend assets |
+| `requirements.txt` | Python dependencies |
+
+## Data source
+
+[Open-Meteo](https://open-meteo.com/) — weather and geocoding services.
